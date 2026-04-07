@@ -1,21 +1,17 @@
+import { useNavigate } from 'react-router-dom'
+
 function FoodCard({ product }) {
-  const { product_name, brands, nutriments, image_small_url } = product
+  const navigate = useNavigate()
+  const { product_name, brands, nutriments, image_small_url, code } = product
+
+  const handleClick = () => {
+    // navigate to the detail page using the product code
+    // what should the path string look like?
+  }
 
   return (
-    <div className="food-card">
-      {image_small_url && <img src={image_small_url} alt={product_name} />}
-      <h3>{product_name}</h3>
-      {brands && <p>Brand: {brands}</p>}
-      {nutriments && (
-        <div>
-          <p>Calories: {nutriments.energy_100g || 'N/A'}</p>
-          <p>Protein: {nutriments.proteins_100g || 'N/A'}g</p>
-          <p>Carbs: {nutriments.carbohydrates_100g || 'N/A'}g</p>
-          <p>Fat: {nutriments.fat_100g || 'N/A'}g</p>
-        </div>
-      )}
+    <div className="food-card" onClick={handleClick} style={{ cursor: 'pointer' }}>
+      {/* your existing JSX from Part 1 — no other changes needed */}
     </div>
   )
 }
-
-export default FoodCard
